@@ -1,0 +1,5 @@
+# Datos personales y archivos locales: nunca se suben
+token.dat
+config.json
+*.lnk
+*.png
