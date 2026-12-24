@@ -1,0 +1,84 @@
+{
+  "es": {
+    "codigo": "es",
+    "otro": "en",
+    "botones": {
+      "encender": "Encender", "apagar": "Apagar", "vol-bajar": "Vol −", "vol-subir": "Vol +",
+      "emparejar": "Emparejar TV", "idioma": "English"
+    },
+    "nombres": {
+      "encender": "Encender", "apagar": "Apagar", "vol-subir": "Subir volumen", "vol-bajar": "Bajar volumen", "silencio": "Silencio",
+      "arriba": "Arriba", "abajo": "Abajo", "izquierda": "Izquierda", "derecha": "Derecha", "ok": "OK",
+      "volver": "Volver", "inicio": "Inicio", "play": "Reproducir", "pausa": "Pausa",
+      "netflix": "Netflix", "youtube": "YouTube", "prime": "Prime Video", "disney": "Disney+", "hulu": "Hulu",
+      "hdmi1": "HDMI 1", "hdmi2": "HDMI 2", "hdmi3": "HDMI 3", "hdmi4": "HDMI 4",
+      "emparejar": "Emparejar TV", "idioma": "Switch to English"
+    },
+    "mensajes": {
+      "titulo": "Control TV Vizio",
+      "acceso": "Control TV",
+      "carpeta": "TV Vizio",
+      "creado": "Creado: {0}",
+      "conectando": "Conectando…",
+      "tvEncendido": "TV encendido",
+      "tvApagado": "TV apagado",
+      "buscando": "Buscando el televisor…",
+      "enviando": "Enviando: {0}",
+      "hecho": "Listo: {0}",
+      "noResponde": "El televisor no responde. Revisa que esté enchufado y conectado a la red.",
+      "respondio": "El televisor respondió: {0} - {1}",
+      "varios": "Encontré varios televisores. Escribe el número:",
+      "cancelado": "Emparejamiento cancelado.",
+      "pideIp": "No encontré el televisor. Escribe su dirección IP (está en sus ajustes de red):",
+      "ipMala": "Emparejamiento cancelado: la dirección IP no es válida.",
+      "enciendelo": "Enciende el televisor con el control remoto y vuelve a intentarlo.",
+      "pidePin": "Escribe el PIN que aparece en el televisor:",
+      "emparejado": "Listo. Ya puedes usar el control.",
+      "noEncendio": "El televisor no encendió a tiempo.",
+      "sinEntrada": "No encontré la entrada {0}.",
+      "faltaEmparejar": "Falta emparejar el televisor. Enciéndelo y usa \"Emparejar TV\".",
+      "desconocida": "Acción desconocida: {0}"
+    }
+  },
+  "en": {
+    "codigo": "en",
+    "otro": "es",
+    "botones": {
+      "encender": "On", "apagar": "Off", "vol-bajar": "Vol −", "vol-subir": "Vol +",
+      "emparejar": "Pair TV", "idioma": "Español"
+    },
+    "nombres": {
+      "encender": "Turn on", "apagar": "Turn off", "vol-subir": "Volume up", "vol-bajar": "Volume down", "silencio": "Mute",
+      "arriba": "Up", "abajo": "Down", "izquierda": "Left", "derecha": "Right", "ok": "OK",
+      "volver": "Back", "inicio": "Home", "play": "Play", "pausa": "Pause",
+      "netflix": "Netflix", "youtube": "YouTube", "prime": "Prime Video", "disney": "Disney+", "hulu": "Hulu",
+      "hdmi1": "HDMI 1", "hdmi2": "HDMI 2", "hdmi3": "HDMI 3", "hdmi4": "HDMI 4",
+      "emparejar": "Pair TV", "idioma": "Cambiar a español"
+    },
+    "mensajes": {
+      "titulo": "Vizio TV Remote",
+      "acceso": "TV Remote",
+      "carpeta": "Vizio TV",
+      "creado": "Created: {0}",
+      "conectando": "Connecting…",
+      "tvEncendido": "TV is on",
+      "tvApagado": "TV is off",
+      "buscando": "Looking for the TV…",
+      "enviando": "Sending: {0}",
+      "hecho": "Done: {0}",
+      "noResponde": "The TV isn't responding. Check that it is plugged in and connected to the network.",
+      "respondio": "The TV answered: {0} - {1}",
+      "varios": "Found more than one TV. Enter its number:",
+      "cancelado": "Pairing canceled.",
+      "pideIp": "Couldn't find the TV. Enter its IP address (see the TV's network settings):",
+      "ipMala": "Pairing canceled: that IP address isn't valid.",
+      "enciendelo": "Turn on the TV with its own remote and try again.",
+      "pidePin": "Enter the PIN shown on the TV:",
+      "emparejado": "All set. You can use the remote now.",
+      "noEncendio": "The TV didn't turn on in time.",
+      "sinEntrada": "Couldn't find input {0}.",
+      "faltaEmparejar": "The TV isn't paired yet. Turn it on and use \"Pair TV\".",
+      "desconocida": "Unknown action: {0}"
+    }
+  }
+}

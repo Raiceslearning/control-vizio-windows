@@ -6,6 +6,26 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 $ventana = [Windows.Markup.XamlReader]::Parse([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'control.xaml')))
 $estado  = $ventana.FindName('Estado')
 
+# Pone los textos del idioma actual en cada boton, segun su Tag.
+function Set-Textos($Nodo) {
+    if ($Nodo -is [Windows.Controls.Primitives.ButtonBase]) {
+        $texto = $script:textos.botones.($Nodo.Tag)
+        if ($texto) { $Nodo.Content = $texto }
+        $Nodo.ToolTip = $script:textos.nombres.($Nodo.Tag)
+        return
+    }
+    foreach ($hijo in [Windows.LogicalTreeHelper]::GetChildren($Nodo)) {
+        if ($hijo -is [Windows.DependencyObject]) { Set-Textos $hijo }
+    }
+}
+function Update-Idioma([string]$Guardar) {
+    $script:textos = & (Join-Path $PSScriptRoot 'idioma.ps1') -Guardar $Guardar
+    $ventana.Title = $script:textos.mensajes.titulo
+    $estado.Text = $script:textos.mensajes.conectando
+    Set-Textos $ventana
+}
+Update-Idioma
+
 if ($Captura) {
     $c = $ventana.Content
     $c.Measure((New-Object Windows.Size 2000, 2000))
@@ -40,9 +60,9 @@ function Update-Cola {
         try {
             $salida = $t.PS.EndInvoke($t.Espera) -join ' '
             if ($t.Nombre -eq 'estado') {
-                $estado.Text = if ($salida -match 'encendido: True') { 'TV encendido' } else { 'TV apagado' }
+                $estado.Text = if ($salida -match 'encendido: True') { $script:textos.mensajes.tvEncendido } else { $script:textos.mensajes.tvApagado }
             }
-            else { $estado.Text = "Listo: $($t.Nombre)" }
+            else { $estado.Text = $script:textos.mensajes.hecho -f $script:textos.nombres.($t.Nombre) }
         }
         catch { $estado.Text = $_.Exception.GetBaseException().Message }
         $t.PS.Dispose()
@@ -52,14 +72,18 @@ function Update-Cola {
         $ps = [PowerShell]::Create()
         $ps.Runspace = $fondo
         [void]$ps.AddCommand($tv).AddParameter('Accion', $nombre).AddParameter('SinAvisos')
-        if ($nombre -eq 'emparejar') { $estado.Text = 'Buscando el televisor...' }
-        elseif ($nombre -ne 'estado') { $estado.Text = "Enviando: $nombre" }
+        if ($nombre -eq 'emparejar') { $estado.Text = $script:textos.mensajes.buscando }
+        elseif ($nombre -ne 'estado') { $estado.Text = $script:textos.mensajes.enviando -f $script:textos.nombres.$nombre }
         $script:tarea = @{ PS = $ps; Nombre = $nombre; Espera = $ps.BeginInvoke() }
     }
 }
 
 $ventana.AddHandler([Windows.Controls.Primitives.ButtonBase]::ClickEvent,
-    [Windows.RoutedEventHandler] { param($s, $e) if ($e.OriginalSource.Tag) { Add-Accion $e.OriginalSource.Tag } })
+    [Windows.RoutedEventHandler] { param($s, $e)
+        $accion = $e.OriginalSource.Tag
+        if ($accion -eq 'idioma') { Update-Idioma $script:textos.otro; Add-Accion 'estado' }
+        elseif ($accion) { Add-Accion $accion }
+    })
 
 $atajos = @{
     Up = 'arriba'; Down = 'abajo'; Left = 'izquierda'; Right = 'derecha'; Return = 'ok'; Back = 'volver'

@@ -1,6 +1,6 @@
 # Control Vizio para Windows
 
-[English below](#english)
+**Español** · [English](README.en.md)
 
 <img src="docs/control.png" alt="Ventana del control remoto con botones de encendido, flechas, volumen, apps y HDMI" width="300">
 
@@ -11,6 +11,7 @@ Un control remoto para televisores **Vizio SmartCast** que se abre en tu PC con 
 - Netflix, YouTube, Prime Video, Disney+ y Hulu
 - HDMI 1 a 4
 - Atajos de teclado
+- En español e inglés: usa el idioma de Windows y puedes cambiarlo con el botón de abajo a la derecha
 
 ## Requisitos
 
@@ -67,32 +68,12 @@ Si también quieres un acceso directo por función, usa `.\crear-accesos.ps1 -To
 
 Para desinstalarlo, borra la carpeta, los accesos directos y `%LOCALAPPDATA%\ControlVizioWindows`.
 
+## Otros idiomas
+
+Todos los textos están en `textos.json`. Para añadir un idioma, copia el bloque `en`, cambia su código y tradúcelo.
+
 ## Créditos y alternativas
 
 Los códigos de teclas y apps vienen de [pyvizio](https://github.com/raman325/pyvizio) (MIT). Si buscas algo más completo, con ejecutable y varios televisores, mira [VizioControl](https://github.com/the-decrypter/VizioControl).
 
 Proyecto no oficial, sin relación con VIZIO. Licencia [MIT](LICENSE). Hecho con ayuda de Claude Code.
-
----
-
-## English
-
-A remote control for **Vizio SmartCast** TVs that runs on your Windows PC. It is a handful of short PowerShell scripts: nothing to install, no accounts, no cloud. The interface is in Spanish.
-
-**Requirements:** Windows 10 or 11, and a SmartCast TV on the same network.
-
-1. Choose **Code → Download ZIP** and extract it to a folder you won't move.
-2. Open **PowerShell** in that folder and run:
-
-   ```powershell
-   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-   Get-ChildItem *.ps1 | Unblock-File
-   .\crear-accesos.ps1
-   ```
-
-3. Turn on the TV, open **Control TV** on your desktop and select **Emparejar TV** (pair).
-4. Enter the PIN shown on the TV. You only do this once.
-
-**Privacy:** your TV's address and its encrypted access token stay in `%LOCALAPPDATA%\ControlVizioWindows`. Pairing checks port 7345 across your local `/24` network to find the TV. Nothing is sent to the internet. The TV uses a self-signed certificate that is not verified, so use this only on a network you trust.
-
-Key and app codes come from [pyvizio](https://github.com/raman325/pyvizio) (MIT). Unofficial project, not affiliated with VIZIO. [MIT](LICENSE) license.

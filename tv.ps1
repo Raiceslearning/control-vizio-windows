@@ -22,9 +22,11 @@ $Apps = @{
     disney = @(2, '75'); hulu = @(2, '3')
 }
 
+$Msj = (& (Join-Path $PSScriptRoot 'idioma.ps1')).mensajes
+
 Add-Type -AssemblyName System.Windows.Forms, Microsoft.VisualBasic
-function Show-Aviso($Texto) { [void][System.Windows.Forms.MessageBox]::Show($Texto, 'TV Vizio') }
-function Read-Texto($Pregunta) { [Microsoft.VisualBasic.Interaction]::InputBox($Pregunta, 'TV Vizio').Trim() }
+function Show-Aviso($Texto) { [void][System.Windows.Forms.MessageBox]::Show($Texto, $Msj.titulo) }
+function Read-Texto($Pregunta) { [Microsoft.VisualBasic.Interaction]::InputBox($Pregunta, $Msj.titulo).Trim() }
 
 function Invoke-Tv($Metodo, $Ruta, $Cuerpo, $Token) {
     # El certificado del TV es autofirmado, por eso "insecure" (solo red local).
@@ -37,9 +39,9 @@ function Invoke-Tv($Metodo, $Ruta, $Cuerpo, $Token) {
         $cfg += "data = `"$json`""
     }
     $texto = ($cfg -join "`n") | & curl.exe -K -
-    if (-not $texto) { throw 'El televisor no responde. Revisa que este enchufado y conectado a la red.' }
+    if (-not $texto) { throw $Msj.noResponde }
     $r = ($texto -join '') | ConvertFrom-Json
-    if ($r.STATUS.RESULT -ne 'SUCCESS') { throw "El televisor respondio: $($r.STATUS.RESULT) - $($r.STATUS.DETAIL)" }
+    if ($r.STATUS.RESULT -ne 'SUCCESS') { throw ($Msj.respondio -f $r.STATUS.RESULT, $r.STATUS.DETAIL) }
     $r
 }
 
@@ -71,12 +73,12 @@ function Select-Tv {
     if ($lista.Count -gt 1) {
         $menu = for ($n = 0; $n -lt $lista.Count; $n++) { "$($n + 1). $($lista[$n].Nombre) $($lista[$n].Modelo) ($($lista[$n].Ip))" }
         $num = 0
-        $texto = Read-Texto "Encontre varios televisores. Escribe el numero:`n`n$($menu -join "`n")"
-        if (-not [int]::TryParse($texto, [ref]$num) -or $num -lt 1 -or $num -gt $lista.Count) { throw 'Emparejamiento cancelado.' }
+        $texto = Read-Texto "$($Msj.varios)`n`n$($menu -join "`n")"
+        if (-not [int]::TryParse($texto, [ref]$num) -or $num -lt 1 -or $num -gt $lista.Count) { throw $Msj.cancelado }
         return $lista[$num - 1].Ip
     }
-    $ip = Read-Texto 'No encontre el televisor. Escribe su direccion IP (esta en sus ajustes de red):'
-    if ($ip -notmatch '^\d{1,3}(\.\d{1,3}){3}$') { throw 'Emparejamiento cancelado: la direccion IP no es valida.' }
+    $ip = Read-Texto $Msj.pideIp
+    if ($ip -notmatch '^\d{1,3}(\.\d{1,3}){3}$') { throw $Msj.ipMala }
     $ip
 }
 
@@ -88,12 +90,12 @@ function Send-Tecla($Codigo, $Token) {
 
 function Start-Emparejar {
     $script:TvIp = Select-Tv
-    if (-not (Test-Encendido)) { throw 'Enciende el televisor con el control remoto y vuelve a intentarlo.' }
+    if (-not (Test-Encendido)) { throw $Msj.enciendelo }
     $i = (Invoke-Tv PUT '/pairing/start' @{ DEVICE_ID = $DeviceId; DEVICE_NAME = $DeviceName }).ITEM
     $bien = $false
     try {
-        $pin = Read-Texto 'Escribe el PIN que aparece en el televisor:'
-        if (-not $pin) { throw 'Emparejamiento cancelado.' }
+        $pin = Read-Texto $Msj.pidePin
+        if (-not $pin) { throw $Msj.cancelado }
         $r = Invoke-Tv PUT '/pairing/pair' @{
             DEVICE_ID = $DeviceId; CHALLENGE_TYPE = [int]$i.CHALLENGE_TYPE
             RESPONSE_VALUE = $pin; PAIRING_REQ_TOKEN = [int]$i.PAIRING_REQ_TOKEN
@@ -109,7 +111,7 @@ function Start-Emparejar {
             try { [void](Invoke-Tv PUT '/pairing/cancel' @{ DEVICE_ID = $DeviceId; DEVICE_NAME = $DeviceName }) } catch {}
         }
     }
-    Show-Aviso 'Listo. Ya puedes usar el control.'
+    Show-Aviso $Msj.emparejado
 }
 
 function Get-Token {
@@ -124,14 +126,14 @@ function Start-SiApagado($Token) {
         Start-Sleep -Seconds 1
         if (Test-Encendido) { Start-Sleep -Seconds 4; return }
     }
-    throw 'El televisor no encendio a tiempo.'
+    throw $Msj.noEncendio
 }
 
 function Set-Entrada($Nombre, $Token) {
     $base = '/menu_native/dynamic/tv_settings/devices'
     $lista = (Invoke-Tv GET "$base/name_input" $null $Token).ITEMS
     $destino = $lista | Where-Object { ($_.CNAME -replace '\W') -eq $Nombre } | Select-Object -First 1
-    if (-not $destino) { throw "No encontre la entrada $Nombre." }
+    if (-not $destino) { throw ($Msj.sinEntrada -f $Nombre) }
     $actual = (Invoke-Tv GET "$base/current_input" $null $Token).ITEMS[0]
     if ($actual.VALUE -in $destino.NAME, $destino.CNAME) { return }
     [void](Invoke-Tv PUT "$base/current_input" @{ REQUEST = 'MODIFY'; VALUE = $destino.NAME; HASHVAL = $actual.HASHVAL } $Token)
@@ -142,7 +144,7 @@ try {
     if ($Accion -eq 'emparejar') { Start-Emparejar; return }
 
     if (-not (Test-Path -LiteralPath $ConfigFile) -or -not (Test-Path -LiteralPath $TokenFile)) {
-        throw 'Falta emparejar el televisor. Enciendelo y usa "Emparejar TV".'
+        throw $Msj.faltaEmparejar
     }
     $config = Get-Content -LiteralPath $ConfigFile -Raw | ConvertFrom-Json
     $script:TvIp = $config.Ip
@@ -162,7 +164,7 @@ try {
         [void](Invoke-Tv PUT '/app/launch' @{ VALUE = @{ NAME_SPACE = $a[0]; APP_ID = $a[1]; MESSAGE = $null } } $token)
     }
     elseif ($Accion -match '^hdmi[1-4]$') { Start-SiApagado $token; Set-Entrada $Accion $token }
-    else { throw "Accion desconocida: $Accion" }
+    else { throw ($Msj.desconocida -f $Accion) }
 } catch {
     if ($SinAvisos) { throw }
     Show-Aviso $_.Exception.Message

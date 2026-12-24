@@ -102,7 +102,10 @@
         <Button Style="{StaticResource Tecla}" Tag="hdmi4" Content="HDMI 4" FontSize="11"/>
       </UniformGrid>
 
-      <Button Style="{StaticResource Tecla}" Tag="emparejar" Content="Emparejar TV" Background="Transparent" Foreground="#C3C9D1" FontSize="12" Height="30" Margin="4,8,4,0"/>
+      <UniformGrid Columns="2" Margin="0,8,0,0">
+        <Button Style="{StaticResource Tecla}" Tag="emparejar" Content="Emparejar TV" Background="Transparent" Foreground="#C3C9D1" FontSize="12" Height="30" Margin="4,0"/>
+        <Button Style="{StaticResource Tecla}" Tag="idioma" Content="English" Background="Transparent" Foreground="#C3C9D1" FontSize="12" Height="30" Margin="4,0"/>
+      </UniformGrid>
     </StackPanel>
   </Border>
 </Window>
