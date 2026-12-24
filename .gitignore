@@ -3,5 +3,5 @@ token.dat
 config.json
 *.lnk
 *.png
-!docs/control.png
+!docs/control-es.png
 !docs/control-en.png
