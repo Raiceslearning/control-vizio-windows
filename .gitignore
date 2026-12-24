@@ -3,3 +3,4 @@ token.dat
 config.json
 *.lnk
 *.png
+!docs/control.png

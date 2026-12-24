@@ -2,6 +2,8 @@
 
 [English below](#english)
 
+<img src="docs/control.png" alt="Ventana del control remoto con botones de encendido, flechas, volumen, apps y HDMI" width="300">
+
 Un control remoto para televisores **Vizio SmartCast** que se abre en tu PC con Windows. Son unos pocos scripts de PowerShell: no instala programas, no pide cuentas y no usa la nube. Todo ocurre dentro de tu red local.
 
 - Encender, apagar, volumen y silencio
