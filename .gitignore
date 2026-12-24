@@ -4,3 +4,4 @@ config.json
 *.lnk
 *.png
 !docs/control.png
+!docs/control-en.png

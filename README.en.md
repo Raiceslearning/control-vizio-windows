@@ -2,7 +2,7 @@
 
 [Español](README.md) · **English**
 
-<img src="docs/control.png" alt="Remote control window, shown in Spanish, with power, arrow, volume, app and HDMI buttons" width="300">
+<img src="docs/control-en.png" alt="Remote control window with power, arrow, volume, app and HDMI buttons" width="300">
 
 A remote control for **Vizio SmartCast** TVs that opens on your Windows PC. It is a handful of short PowerShell scripts: no programs to install, no accounts and no cloud. Everything stays on your local network.
 
